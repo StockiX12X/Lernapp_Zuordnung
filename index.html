@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dachformen, Dachteile, Gauben</title>
+<meta name="description" content="Lern-App zu Dachformen, Dachteilen und Gauben für Auszubildende im Beruf Bauzeichner/-in (LF 9, H-2).">
+<style>
+/* VOICE everyday learning: ruhig, klar, für Azubis zu Hause am Handy
+   IDEA ein Bauzeichner-Planblatt: Zeichenfeld auf Karopapier, Plankopf in Navy
+   PICTURE das axonometrische Musterhaus (Walmdach + Satteldach-Anbau), Dachteile leuchten beim Antippen
+   COLOUR weiß, Navy #1F3864 als Kopfband, Anthrazit-Dächer, Kastensystem blau/türkis/orange
+   TYPE Trebuchet MS fett + Calibri
+   LAYOUT Laptop: Zeichnung links, Lernweg rechts; Handy: Titel, Zeichnung, Lernweg */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1626);--ink:light-dark(#1b2230,#e8ecf3);--mut:light-dark(#566175,#a7b1c2);--line:light-dark(#d6dce6,#2b3954);--card:light-dark(#f3f5f9,#16213a);--paper:light-dark(#fbfcfe,#18243d);--grid:light-dark(#e6ebf4,#22304c);--navy:#1F3864;--navyd:light-dark(#1F3864,#a9c1ee);--btn:light-dark(#1F3864,#3c62ad);--blue:#2E75B6;--teal:#1A8C8C;--org:#E07B20;--bfill:light-dark(#eaf2fb,#132b46);--tfill:light-dark(#e5f4f3,#0f302f);--ofill:light-dark(#fdf0e3,#3a2510);--bad:light-dark(#b8322a,#ff8a7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Trebuchet MS",Trebuchet,"Segoe UI",system-ui,sans-serif;font-weight:700;color:var(--navyd);line-height:1.12;letter-spacing:-.01em;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#fff}
+.topin{padding-block:clamp(18px,3vw,30px);display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap}
+.top h1{color:#fff;font-size:clamp(28px,4.2vw,42px)}
+.top p{margin:.3em 0 0;color:#d3dcef;font-size:16px}
+.back{background:transparent;border:1.5px solid #9fb3d9;color:#fff;border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer;flex:none}
+.back:hover{background:#2a4a80}
+</style>
+<header class="top">
+  <div class="wrap topin">
+    <div>
+      <h1>Dachformen, Dachteile und Gauben</h1>
+      <p>LF 9 · H-2 · Bauzeichner/-in · Wiederholen und Selbstkontrolle</p>
+    </div>
+    <div class="prog" id="prog" aria-live="polite"></div>
+  </div>
+</header>
+<style>
+.topin{justify-content:space-between}
+.prog{color:#d3dcef;font-size:15px;min-width:200px}
+.prog b{color:#fff}
+.pbar{display:block;height:8px;border-radius:4px;background:#2c4a7d;margin-top:6px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--org);border-radius:4px}
+</style>
+<style>
+.paper{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border:1px solid var(--line);border-radius:14px}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.fig.big{min-height:clamp(260px,40vw,430px)}
+.fig.mid{min-height:200px}
+.fig.sm{min-height:140px}
+.hit{stroke:transparent;stroke-width:26px;cursor:pointer;pointer-events:stroke}
+polygon.hit{fill:transparent;stroke-width:0;pointer-events:all}
+.home{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);padding-block:clamp(20px,3vw,36px);align-items:start}
+@media(min-width:821px){.home>section:first-child{position:sticky;top:16px}}
+@media(max-width:820px){.home{grid-template-columns:minmax(0,1fr)}}
+.cap{margin-top:12px}
+.cap h3{font-size:19px}
+.cap p{margin:.2em 0 0}
+.mut{color:var(--mut);margin:0 0 .4em;font-size:15px}
+.path h2{font-size:26px}
+.path ol{list-style:none;margin:14px 0 0;padding:0}
+.path li{position:relative;padding-left:58px;margin-bottom:12px}
+.path li::before{content:"";position:absolute;left:21px;top:46px;bottom:-14px;width:2px;background:var(--line)}
+.path li:last-child::before{display:none}
+.seqb{position:absolute;left:0;top:6px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--card);border:2px solid var(--line);color:var(--mut)}
+.on .seqb{background:var(--org);border-color:var(--org);color:#fff}
+.mcard{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:12px 16px}
+.mcard h3{font-size:18px}
+.mcard p{margin:.25em 0 0;font-size:15px;color:var(--mut)}
+.on .mcard{border:2px solid var(--org);cursor:pointer}
+.on .mcard:hover{background:var(--ofill)}
+.lock .mcard{opacity:.72}
+.bar{height:8px;background:var(--card);border-radius:4px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:4px}
+.go{font-weight:700;color:var(--navyd)!important}
+.foot{border-top:1px solid var(--line);margin-top:8px;padding-block:18px 32px;font-size:15px;color:var(--mut);display:flex;gap:12px 24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.foot p{margin:0;max-width:70ch}
+</style>
+<style>
+.tabs{display:flex;gap:4px;overflow-x:auto;padding-top:12px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tab{flex:none;min-height:46px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:none;cursor:pointer;font-weight:700;color:var(--mut);white-space:nowrap}
+.tab[aria-selected=true]{color:var(--navyd);border-bottom-color:var(--org)}
+.tab .d{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;margin-left:8px;vertical-align:0}
+.tab .d.on{background:var(--teal);border-color:var(--teal)}
+.split{display:grid;gap:clamp(16px,2.5vw,32px);grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;padding-block:20px}
+@media(max-width:780px){.split{grid-template-columns:minmax(0,1fr)}}
+.info h2{font-size:clamp(24px,3vw,32px);margin-bottom:.35em}
+.info>p{margin:.2em 0 .8em}
+.merk{padding-left:1.2em;margin:.4em 0}
+.merk li{margin-bottom:.3em}
+.box{border:2px solid;border-radius:10px;padding:12px 16px;margin:14px 0}
+.box h3{font-size:18px;margin-bottom:4px}
+.box p{margin:.2em 0 0}
+.box.blue{border-color:var(--blue);background:var(--bfill)}
+.box.teal{border-color:var(--teal);background:var(--tfill)}
+.box.org{border-color:var(--org);background:var(--ofill)}
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 6px}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+.btn{min-height:46px;padding:0 18px;border-radius:10px;border:2px solid var(--btn);background:var(--btn);color:#fff;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(1.12)}
+.cnav{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-bottom:28px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--org)}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;padding:3px;margin-top:18px;gap:3px}
+.segb{min-height:42px;padding:0 18px;border:0;border-radius:9px;background:none;cursor:pointer;font-weight:700;color:var(--mut)}
+.segb[aria-pressed=true]{background:var(--btn);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.chip[aria-pressed=true]{border-color:var(--org);background:var(--ofill)}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin:12px 0}
+.opt{min-height:50px;text-align:left;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;line-height:1.3}
+.opt:hover:not(:disabled){border-color:var(--btn)}
+.opt:disabled{cursor:default;opacity:1}
+.opt.ok{border:2px solid var(--teal);background:var(--tfill)}
+.opt.no{border:2px solid var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.score{font:700 clamp(44px,8vw,64px)/1 "Trebuchet MS",Trebuchet,system-ui,sans-serif;color:var(--navyd)}
+.rows{display:grid;gap:10px;margin:14px 0}
+.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:12px;align-items:center}
+.row .bar{margin:0;height:12px}
+.row b{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) auto}.row .bar{grid-column:1/-1;grid-row:2}}
+.st{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.st>p{margin:0 0 10px;font-weight:700}
+.lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.lv button{min-height:46px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px;line-height:1.15;padding:4px}
+.lv button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}
+@media(max-width:520px){.lv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cmp{margin:10px 0 0;font-size:15px;color:var(--mut)}
+label.tx{display:block;font-weight:700;margin:16px 0 6px}
+textarea{width:100%;min-height:92px;font:16px/1.45 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+textarea:focus{border-color:var(--btn);outline:none}
+.saved{font-size:14px;color:var(--mut);margin-left:10px}
+.qhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.labwrap{position:sticky;top:10px;z-index:2}
+.labwrap .mut{margin-top:6px}
+@media(max-width:780px){.labwrap{top:0;background:var(--bg);padding-top:6px}.labwrap .fig.big{min-height:250px}.labwrap .mut{display:none}}
+.ctl{margin:10px 0 4px}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.ctl b{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--navyd)}
+input[type=range]{width:100%;height:36px;accent-color:var(--org);cursor:pointer}
+.togs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:2px 14px;margin:6px 0 8px}
+.vals{border-top:1.5px solid var(--line);margin-top:8px}
+.vals div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:baseline}
+.vals b{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:16px}
+.vals .hi b{color:var(--org)}
+.vals .warn b{color:var(--bad)}
+.small{font-size:14px;color:var(--mut);margin:8px 0 0}
+.tasks{padding-bottom:28px}
+.tasks h2{font-size:26px;margin-bottom:4px}
+.tk{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.tk h3{font-size:17px;margin-bottom:2px}
+.tk>p{margin:0}
+.steps{display:flex;gap:6px;margin:8px 0 12px;flex-wrap:wrap}
+.steps i{width:28px;height:6px;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--org)}
+</style>
+<main id="vMod" class="wrap">
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Bereiche"></nav>
+  <section id="pane"></section>
+  <div class="foot">
+    <p>Dein Fortschritt und deine Reflexion werden nur in diesem Browser auf diesem Gerät gespeichert. Es wird kein Name erfasst und nichts übertragen.</p>
+    <button class="btn ghost" id="reset">Fortschritt löschen</button>
+  </div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const f3=v=>(+v).toFixed(3);
+const nf=(v,d=2)=>v.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const RED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- 3D-Modelle ---------- */
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const avg=ps=>{const s=[0,0,0];ps.forEach(p=>{s[0]+=p[0];s[1]+=p[1];s[2]+=p[2]});return s.map(v=>v/ps.length)};
+const nrm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)};
+const newell=ps=>{const n=[0,0,0];for(let i=0;i<ps.length;i++){const a=ps[i],b=ps[(i+1)%ps.length];n[0]+=(a[1]-b[1])*(a[2]+b[2]);n[1]+=(a[2]-b[2])*(a[0]+b[0]);n[2]+=(a[0]-b[0])*(a[1]+b[1])}return nrm(n)};
+function solid(fs){const c=avg(fs.filter(f=>!f.d).flatMap(f=>f.p));fs.forEach(f=>{let n=newell(f.p);if(dot(n,sub(avg(f.p),c))<0)n=n.map(x=>-x);f.n=n});return fs}
+
+const E=3,S=.85,RR=E+4*S;
+const q=(...p)=>({k:'w',p}),r=(...p)=>({k:'r',p});
+const fb=(L,B)=>[q([0,0,0],[L,0,0],[L,0,E],[0,0,E]),q([0,B,0],[L,B,0],[L,B,E],[0,B,E])];
+const sides=(L,B)=>[q([0,0,0],[0,B,0],[0,B,E],[0,0,E]),q([L,0,0],[L,B,0],[L,B,E],[L,0,E])];
+const side2=(L,prof)=>[0,L].map(x=>q(...[[0,0],[8,0],...prof].map(([y,z])=>[x,y,z])));
+const fp=(L,B)=>[[0,0],[L,0],[L,B],[0,B]];
+const W=(k,p)=>({k,d:1,p});
+const fw=(x,z,w,h,y=0)=>W('g',[[x,y,z],[x+w,y,z],[x+w,y,z+h],[x,y,z+h]]);
+const sw=(y,z,w,h,X)=>W('g',[[X,y,z],[X,y+w,z],[X,y+w,z+h],[X,y,z+h]]);
+const door=(x,y=0)=>W('t',[[x,y,0],[x+1.1,y,0],[x+1.1,y,2.1],[x,y,2.1]]);
+const deco=(L=10)=>[fw(1,1,1.4,1.2),fw(L-2.4,1,1.4,1.2),door(L/2-.55),sw(1.2,1,1.4,1.2,L),sw(5.4,1,1.4,1.2,L)];
+const zk=E+.6*4*S, H=E+.35*8, zb=5.6, zt=6.6;
+
+const FORMS={
+ sattel:{name:'Satteldach',
+  merk:['Zwei geneigte Dachflächen treffen sich oben am First.','An beiden Stirnseiten entsteht je ein dreieckiger Giebel.','Seitlich wird die Dachfläche vom Ortgang begrenzt.'],
+  plan:'Rechteck mit einer durchgehenden Firstlinie. Zwei Gefällepfeile zeigen von der Firstlinie weg zu den Traufen.',
+  use:'Einfach und wirtschaftlich zu bauen. Bei steiler Neigung entsteht gut nutzbarer Dachraum. Häufigste Dachform bei Wohnhäusern.',
+  m:{s:[solid([...fb(10,8),...side2(10,[[8,E],[4,RR],[0,E]]),r([0,0,E],[10,0,E],[10,4,RR],[0,4,RR]),r([0,8,E],[10,8,E],[10,4,RR],[0,4,RR]),...deco()])],fp:fp(10,8)}},
+ walm:{name:'Walmdach',
+  merk:['Die Dachflächen sind auf allen vier Seiten geneigt.','An den Stirnseiten liegen dreieckige Walmflächen, deshalb gibt es keinen Giebel.','Der First ist kürzer als das Gebäude, an den Ecken entstehen Grate.'],
+  plan:'Kurzer First in der Mitte, von seinen Enden laufen vier Grate schräg zu den Gebäudeecken.',
+  use:'Ohne Giebelwand bietet es dem Wind weniger Angriffsfläche. Dafür ist weniger Dachraum nutzbar und die Konstruktion ist aufwendiger.',
+  m:{s:[solid([...fb(10,8),...sides(10,8),r([0,0,E],[10,0,E],[6,4,RR],[4,4,RR]),r([0,8,E],[10,8,E],[6,4,RR],[4,4,RR]),r([0,0,E],[0,8,E],[4,4,RR]),r([10,0,E],[10,8,E],[6,4,RR]),...deco()])],fp:fp(10,8)}},
+ kruep:{name:'Krüppelwalmdach',alt:'Halbwalmdach',
+  merk:['Ein Satteldach, bei dem nur die Spitze des Giebels abgewalmt ist.','Der untere Teil des Giebels bleibt als Wand stehen.','Am kleinen Walm entstehen kurze Grate.'],
+  plan:'Langer First. An beiden Enden laufen kurze Grate zum kleinen Walm, darunter liegt die Giebelwand.',
+  use:'Der kleine Walm schützt die Giebelspitze vor Wind und Wetter. Der Dachraum bleibt fast so gut nutzbar wie beim Satteldach.',
+  m:{s:[solid([...fb(10,8),...side2(10,[[8,E],[5.6,zk],[2.4,zk],[0,E]]),r([0,0,E],[10,0,E],[10,2.4,zk],[8.4,4,RR],[1.6,4,RR],[0,2.4,zk]),r([0,8,E],[10,8,E],[10,5.6,zk],[8.4,4,RR],[1.6,4,RR],[0,5.6,zk]),r([0,2.4,zk],[0,5.6,zk],[1.6,4,RR]),r([10,2.4,zk],[10,5.6,zk],[8.4,4,RR]),...deco()])],fp:fp(10,8)}},
+ zelt:{name:'Zeltdach',
+  merk:['Alle Dachflächen laufen in einer Spitze zusammen, es gibt keinen First.','Meist über einem quadratischen Grundriss.','Zwischen den Dachflächen liegen nur Grate.'],
+  plan:'Quadrat mit zwei diagonalen Gratlinien, die sich in der Mitte kreuzen. Vier Gefällepfeile zeigen nach außen.',
+  use:'Passt zu kleinen, quadratischen Gebäuden wie Pavillons, Gartenhäusern oder Türmen. Alle Traufen liegen auf gleicher Höhe.',
+  m:{s:[solid([...fb(8,8),...sides(8,8),r([0,0,E],[8,0,E],[4,4,RR]),r([8,0,E],[8,8,E],[4,4,RR]),r([8,8,E],[0,8,E],[4,4,RR]),r([0,8,E],[0,0,E],[4,4,RR]),...deco(8)])],fp:fp(8,8)}},
+ pult:{name:'Pultdach',
+  merk:['Das Dach hat nur eine geneigte Dachfläche.','Die hohe Seite schließt mit einer höheren Wand ab, an der niedrigen Seite liegt die Traufe.','Die Seitenwände sind trapezförmig.'],
+  plan:'Rechteck ohne Firstlinie. Es gibt nur einen Gefällepfeil, weil das Wasser nur zu einer Seite abläuft.',
+  use:'Einfache Konstruktion, häufig bei Anbauten, Garagen und modernen Wohnhäusern. Der Dachraum ist nur wenig nutzbar.',
+  m:{s:[solid([q([0,0,0],[10,0,0],[10,0,E],[0,0,E]),q([0,8,0],[10,8,0],[10,8,H],[0,8,H]),...side2(10,[[8,H],[0,E]]),r([0,0,E],[10,0,E],[10,8,H],[0,8,H]),...deco()])],fp:fp(10,8)}},
+ mans:{name:'Mansarddach',
+  merk:['Jede Dachfläche hat einen Knick: unten steil, oben flach.','Der steile untere Teil ergibt fast senkrechte Wände im Dachgeschoss.','Die Giebelwand hat dadurch eine geknickte Form.'],
+  plan:'Rechteck mit First in der Mitte und zwei parallelen Knicklinien nahe der Traufen.',
+  use:'Im Dachgeschoss entsteht fast ein volles zusätzliches Geschoss. Konstruktion und Eindeckung sind aufwendiger als beim Satteldach.',
+  m:{s:[solid([...fb(10,8),...side2(10,[[8,E],[6.8,zb],[4,zt],[1.2,zb],[0,E]]),r([0,0,E],[10,0,E],[10,1.2,zb],[0,1.2,zb]),r([0,1.2,zb],[10,1.2,zb],[10,4,zt],[0,4,zt]),r([0,8,E],[10,8,E],[10,6.8,zb],[0,6.8,zb]),r([0,6.8,zb],[10,6.8,zb],[10,4,zt],[0,4,zt]),...deco()])],fp:fp(10,8)}}
+};
+const FK=Object.keys(FORMS);
+
+const ZW=E+2*S;
+const HOUSE={s:[
+ solid([...fb(10,8),...sides(10,8),r([0,0,E],[10,0,E],[6,4,RR],[4,4,RR]),r([0,8,E],[10,8,E],[6,4,RR],[4,4,RR]),r([0,0,E],[0,8,E],[4,4,RR]),r([10,0,E],[10,8,E],[6,4,RR]),fw(.9,1,1.4,1.2),fw(7.8,1,1.4,1.2),sw(1.2,1,1.4,1.2,10),sw(5.4,1,1.4,1.2,10)]),
+ solid([q([3,-5,0],[7,-5,0],[7,-5,E],[5,-5,ZW],[3,-5,E]),q([7,-5,0],[7,0,0],[7,0,E],[7,-5,E]),q([3,-5,0],[3,0,0],[3,0,E],[3,-5,E]),r([3,-5,E],[5,-5,ZW],[5,2,ZW],[3,0,E]),r([7,-5,E],[7,0,E],[5,2,ZW],[5,-5,ZW]),door(4.45,-5),sw(-3.8,1,1.4,1.2,7)])
+],fp:[[0,0],[3,0],[3,-5],[7,-5],[7,0],[10,0],[10,8],[0,8]]};
+
+const PARTS={
+ First:{def:'Die oberste, waagerechte Dachkante. Hier treffen zwei Dachflächen zusammen.',segs:[[[4,4,RR],[6,4,RR]],[[5,-5,ZW],[5,2,ZW]]]},
+ Traufe:{def:'Die untere, waagerechte Dachkante. Hier tropft das Regenwasser ab, hier hängt die Dachrinne.',tip:'Traufe = waagerecht und unten. Ortgang = schräg an der Seite über dem Giebel.',segs:[[[0,0,E],[3,0,E]],[[7,0,E],[10,0,E]],[[10,0,E],[10,8,E]],[[0,0,E],[0,8,E]],[[3,-5,E],[3,0,E]],[[7,-5,E],[7,0,E]]]},
+ Ortgang:{def:'Der seitliche, geneigte Rand der Dachfläche am Giebel.',tip:'Traufe = waagerecht und unten. Ortgang = schräg an der Seite über dem Giebel.',segs:[[[3,-5,E],[5,-5,ZW]],[[7,-5,E],[5,-5,ZW]]]},
+ Grat:{def:'Die schräge Linie, an der zwei Dachflächen nach außen zusammentreffen (ausspringende Ecke), z. B. am Walm.',tip:'Grat und Kehle verwechselt man leicht: Am Grat läuft das Wasser auseinander, in der Kehle läuft es zusammen.',segs:[[[0,0,E],[4,4,RR]],[[10,0,E],[6,4,RR]],[[10,8,E],[6,4,RR]],[[0,8,E],[4,4,RR]]]},
+ Kehle:{def:'Die schräge Linie, an der zwei Dachflächen nach innen zusammentreffen (einspringende Ecke), z. B. wo ein Anbau an das Hauptdach stößt.',tip:'Grat und Kehle verwechselt man leicht: Am Grat läuft das Wasser auseinander, in der Kehle läuft es zusammen.',segs:[[[3,0,E],[5,2,ZW]],[[7,0,E],[5,2,ZW]]]},
+ Giebel:{def:'Die dreieckige Wandfläche an der Stirnseite eines Gebäudes, die oben von den Dachflächen begrenzt wird.',poly:[[3,-5,E],[7,-5,E],[5,-5,ZW]]}
+};
+const PK=Object.keys(PARTS);
+
+/* ---------- Zeichnen 3D ---------- */
+const PJ={axo:p=>[p[0]*.95+p[1]*.5,-p[2]*.9-p[1]*.45+p[0]*.15],top:p=>[p[0],-p[1]],side:p=>[p[1],-p[2]]};
+const DIR={axo:[-.526,1,-.588],side:[-1,0,0]};
+const LT=nrm([-.35,-.75,.8]);
+const cl=v=>Math.max(0,Math.min(255,Math.round(v)));
+const rgb=(a,b,c)=>`rgb(${cl(a)},${cl(b)},${cl(c)})`;
+function fill(f,view){
+ if(view==='top')return '#f3f5f9';
+ if(f.k==='g')return '#5f84ad';
+ if(f.k==='t')return '#8a5a34';
+ const l=Math.max(0,dot(f.n,LT));
+ if(f.k==='r'){const t=.66+.62*l;return rgb(84*t,93*t,108*t)}
+ const t=.8+.22*l;return rgb(240*t,233*t,220*t);
+}
+const pstr=(a,P)=>a.map(p=>P(p).map(v=>v.toFixed(3)).join(',')).join(' ');
+function arrows(items){
+ let s='';
+ items.forEach(f=>{
+  const d=[f.n[0],f.n[1]],l=Math.hypot(d[0],d[1]);if(l<.05)return;
+  d[0]/=l;d[1]/=l;const c=avg(f.p);
+  const pr=f.p.map(p=>p[0]*d[0]+p[1]*d[1]);const hl=Math.min(.75,.32*(Math.max(...pr)-Math.min(...pr)));
+  const a=[c[0]-d[0]*hl,c[1]-d[1]*hl],b=[c[0]+d[0]*hl,c[1]+d[1]*hl],bk=[b[0]-d[0]*hl*.6,b[1]-d[1]*hl*.6],pp=[-d[1]*hl*.38,d[0]*hl*.38];
+  s+=`<line x1="${a[0]}" y1="${-a[1]}" x2="${bk[0]}" y2="${-bk[1]}" stroke="#1b2230" stroke-width="1.3" vector-effect="non-scaling-stroke"/><polygon points="${b[0]},${-b[1]} ${bk[0]+pp[0]},${-(bk[1]+pp[1])} ${bk[0]-pp[0]},${-(bk[1]-pp[1])}" fill="#1b2230"/>`;
+ });
+ return s;
+}
+function draw(model,view,o={}){
+ const P=PJ[view],items=[];
+ model.s.forEach(sol=>{const fs=sol.filter(f=>view==='top'?(f.k==='r'&&f.n[2]>.01):dot(f.n,DIR[view])<-.02);fs.sort((a,b)=>(a.d?1:0)-(b.d?1:0));items.push(...fs)});
+ const all=items.flatMap(f=>f.p.map(P));
+ let sh='';
+ if(view==='axo'&&model.fp){const s=model.fp.map(([x,y])=>[x+1.1,y+1.1,0]);sh=`<polygon points="${pstr(s,P)}" fill="rgba(20,30,50,.10)"/>`;all.push(...s.map(P))}
+ const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+ const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),w=x1-x0,h=y1-y0,pad=Math.max(w,h)*.08;
+ let g=items.map(f=>`<polygon points="${pstr(f.p,P)}" fill="${fill(f,view)}" stroke="#1b2230" stroke-width="${f.d?.8:1.3}" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`).join('');
+ if(view==='top')g+=arrows(items);
+ let hl='',hp='',hs='';
+ if(o.parts){
+  for(const [id,pt] of Object.entries(o.parts)){
+   const on=o.hl===id;
+   if(pt.poly){
+    if(on)hl+=`<polygon points="${pstr(pt.poly,P)}" fill="rgba(224,123,32,.62)" stroke="#E07B20" stroke-width="3" vector-effect="non-scaling-stroke"/>`;
+    if(o.hit)hp+=`<polygon class="hit" data-p="${id}" points="${pstr(pt.poly,P)}"><title>${id}</title></polygon>`;
+   } else pt.segs.forEach(sg=>{
+    const a=P(sg[0]),b=P(sg[1]),xy=`x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"`;
+    if(on)hl+=`<line ${xy} stroke="#fff" stroke-width="11" stroke-linecap="round" vector-effect="non-scaling-stroke"/><line ${xy} stroke="#E07B20" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
+    if(o.hit)hs+=`<line class="hit" data-p="${id}" ${xy} vector-effect="non-scaling-stroke"><title>${id}</title></line>`;
+   });
+  }
+ }
+ return `<svg viewBox="${(x0-pad).toFixed(2)} ${(y0-pad).toFixed(2)} ${(w+2*pad).toFixed(2)} ${(h+2*pad).toFixed(2)}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(o.label||'Zeichnung')}">${sh}${g}${hl}${hp}${hs}</svg>`;
+}
+
+/* ---------- Speicher ---------- */
+const KEY='lf9-h2-gauben-v1';
+let ST={};
+try{ST=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){ST={}}
+const M=k=>{const m=ST[k]||(ST[k]={});const d={seen:[],parts:0,plan:0,tasks:{},step:0,idea:'',gseen:[],gok:0,check:null,best:0,self:{},txt:{}};for(const x in d)if(m[x]===undefined)m[x]=d[x];return m};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+
+/* ---------- Gemeinsame Bausteine ---------- */
+const pane=$('#pane');
+let cur=null;
+const on=(sel,fn)=>pane.querySelectorAll(sel).forEach(el=>el.addEventListener('click',()=>fn(el)));
+const LV=['kann ich noch nicht','bin unsicher','kann ich meistens','kann ich sicher'];
+function mc(right,pool){const o=shuf([right,...shuf(pool.filter(x=>x!==right)).slice(0,3)]);return {o,a:o.indexOf(right)}}
+
+function renderTabs(){
+ const d=cur.done();
+ $('#tabs').innerHTML=cur.tabs.map(([k,t])=>`<button class="tab" role="tab" data-t="${k}" aria-selected="${k===cur.tab}">${t}<span class="d${d[k]?' on':''}" title="${d[k]?'erledigt':'offen'}"></span></button>`).join('');
+ $('#tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cur.tab=b.dataset.t;renderMod()});
+ const n=Object.values(d).filter(Boolean).length,t=cur.tabs.length;$('#prog').innerHTML=`<b>${n} von ${t}</b> Bereichen erledigt<span class="pbar" aria-hidden="true"><i style="width:${n/t*100}%"></i></span>`;
+}
+function renderMod(){cancelAnimationFrame(raf);renderTabs();cur.tabs.find(t=>t[0]===cur.tab)[2]()}
+
+/* Check (für alle Module) */
+let ck=null;
+function finish(){
+ const m=M(cur.key),cat={};
+ ck.qs.forEach((x,i)=>{cat[x.c]=cat[x.c]||[0,0];cat[x.c][1]++;if(ck.got[i])cat[x.c][0]++});
+ const s=ck.got.filter(Boolean).length;
+ m.check={s,n:ck.qs.length,cat,d:new Date().toLocaleDateString('de-DE')};m.best=Math.max(m.best||0,s);save();renderTabs();
+}
+function pCheck(){
+ const m=M(cur.key),CK=cur.check;
+ if(ck&&ck.mod!==cur.id)ck=null;
+ const start=()=>{ck={mod:cur.id,qs:CK.make(),i:0,got:[],ans:null};pCheck();scrollTo(0,0)};
+ if(!ck){
+  pane.innerHTML=`<div class="split"><div class="info"><h2>Abschlusscheck</h2><p>${CK.intro} Nach jeder Frage siehst du sofort, ob du richtig liegst, und warum.</p>
+   ${m.check?`<div class="box teal"><h3>Dein letzter Check: ${m.check.s} von ${m.check.n}</h3><p>am ${esc(m.check.d)} · bestes Ergebnis: ${m.best} von ${m.check.n}</p></div>`:''}
+   <button class="btn" id="go">${m.check?'Neuen Check starten':'Check starten'}</button></div>
+   <div class="box blue"><h3>Tipp</h3><p>${CK.tip}</p></div></div>`;
+  on('#go',start);return;
+ }
+ if(ck.i>=ck.qs.length){
+  const c=m.check,weak=Object.entries(c.cat).filter(([k,v])=>v[0]/v[1]<.75);
+  pane.innerHTML=`<div class="split"><div class="info"><p class="mut">Ergebnis</p><div class="score">${c.s} von ${c.n}</div>
+   <div class="rows">${Object.entries(c.cat).map(([k,v])=>`<div class="row"><span>${cur.catn[k]}</span><div class="bar"><i style="width:${v[0]/v[1]*100}%"></i></div><b>${v[0]} / ${v[1]}</b></div>`).join('')}</div>
+   <div class="cnav"><button class="btn ghost" id="again">Neuer Check</button><button class="btn" id="toR">Zur Reflexion →</button></div></div>
+   <div>${weak.length?`<div class="box org"><h3>Das solltest du noch üben</h3><ul class="merk">${weak.map(([k])=>`<li><b>${cur.catn[k]}:</b> ${cur.tips[k]}</li>`).join('')}</ul></div>`:`<div class="box teal"><h3>Stark!</h3><p>In allen Bereichen hast du mindestens drei Viertel richtig. Schau trotzdem bei den Fragen nach, die nicht geklappt haben.</p></div>`}</div></div>`;
+  on('#again',start);
+  on('#toR',()=>{ck=null;cur.tab='refl';renderMod();scrollTo(0,0)});
+  return;
+ }
+ const x=ck.qs[ck.i],a=ck.ans;
+ pane.innerHTML=`<div class="split">
+  ${x.fig?`<div class="paper fig big">${x.fig}</div>`:''}
+  <div class="info"><div class="qhead"><p class="mut">Frage ${ck.i+1} von ${ck.qs.length}</p><p class="mut">${cur.catn[x.c]}</p></div>
+   <h2>${x.q}</h2>
+   <div class="opts">${x.o.map((t,j)=>`<button class="opt${a!=null?(j===x.a?' ok':(j===a?' no':'')):''}" data-j="${j}"${a!=null?' disabled':''}>${t}</button>`).join('')}</div>
+   ${a!=null?`<div class="box ${a===x.a?'teal':'org'}"><h3>${a===x.a?'Richtig!':'Nicht ganz.'}</h3><p>${x.e}</p></div><button class="btn" id="nq">${ck.i+1<ck.qs.length?'Nächste Frage →':'Ergebnis anzeigen →'}</button>`:''}
+  </div></div>`;
+ on('[data-j]',b=>{ck.ans=+b.dataset.j;ck.got[ck.i]=ck.ans===x.a;pCheck()});
+ on('#nq',()=>{ck.i++;ck.ans=null;if(ck.i>=ck.qs.length)finish();pCheck();scrollTo(0,0)});
+}
+
+/* Reflexion (für alle Module) */
+const TX=[['t1','Das kann ich jetzt gut:'],['t2','Das ist mir noch unklar (meine Frage für den Unterricht):'],['t3','So gehe ich als Nächstes vor:']];
+function cmp(c){
+ const m=M(cur.key),v=m.self[c],r=m.check&&m.check.cat[c];
+ if(v==null||!r)return r?`Check: ${r[0]} von ${r[1]} richtig.`:'';
+ const ok=r[0]/r[1]>=.67;
+ const t=v>=2&&!ok?`Du schätzt dich sicherer ein, als der Check zeigt. ${cur.tips[c]}`:v<=1&&ok?'Der Check lief besser als gedacht. Du kannst dir hier mehr zutrauen.':'Deine Einschätzung passt zu deinem Check-Ergebnis.';
+ return `Check: ${r[0]} von ${r[1]} richtig. ${t}`;
+}
+function pRefl(){
+ const m=M(cur.key);
+ pane.innerHTML=`<div class="split"><div class="info"><h2>Wie sicher bist du?</h2><p>Schätze dich ehrlich ein. ${m.check?'Unter jeder Aussage siehst du dein Ergebnis aus dem letzten Check.':'Wenn du den Check gemacht hast, siehst du hier auch dein Ergebnis zum Vergleich.'}</p>
+   ${cur.self.map(s=>`<div class="st"><p>${s.t}</p><div class="lv" role="group">${LV.map((l,i)=>`<button data-c="${s.c}" data-v="${i}" aria-pressed="${m.self[s.c]===i}">${l}</button>`).join('')}</div>${cmp(s.c)?`<p class="cmp">${cmp(s.c)}</p>`:''}</div>`).join('')}
+  </div>
+  <div><div class="box blue"><h3>Deine Reflexion</h3><p>Schreib in Stichpunkten. Bring deine Frage in die nächste Stunde mit.</p></div>
+   ${TX.map(([k,l])=>`<label class="tx" for="${k}">${l}</label><textarea id="${k}">${esc(m.txt[k]||'')}</textarea>`).join('')}
+   <div class="cnav" style="padding-top:12px"><span><button class="btn" id="cp">Reflexion kopieren</button><span class="saved" id="sv" aria-live="polite">Wird auf diesem Gerät gespeichert</span></span></div>
+  </div></div>`;
+ on('[data-v]',b=>{m.self[b.dataset.c]=+b.dataset.v;save();renderTabs();pRefl()});
+ TX.forEach(([k])=>$('#'+k).addEventListener('input',e=>{m.txt[k]=e.target.value;save();$('#sv').textContent='Gespeichert'}));
+ on('#cp',()=>{
+  const t=['Reflexion '+cur.seq+' '+cur.title,...cur.self.map(s=>`- ${s.t} → ${m.self[s.c]!=null?LV[m.self[s.c]]:'noch nicht eingeschätzt'}`),m.check?`Check: ${m.check.s} von ${m.check.n} (${m.check.d})`:'Check: noch nicht gemacht',...(cur.extra?cur.extra(m):[]),...TX.map(([k,l])=>`${l} ${m.txt[k]||'–'}`)].join('\n');
+  const fb=s=>{$('#sv').textContent=s};
+  try{navigator.clipboard.writeText(t).then(()=>fb('Kopiert'),()=>fb('Kopieren nicht möglich, bitte Text markieren'))}catch(e){fb('Kopieren nicht möglich, bitte Text markieren')}
+ });
+}
+
+/* ================= Modul H-2: Dachformen ================= */
+let ci=0,hide=false,rev=false;
+function pCards(){
+ const k=FK[ci],f=FORMS[k],m=M('dach'),show=!hide||rev;
+ if(show&&!m.seen.includes(k)){m.seen.push(k);save();renderTabs()}
+ pane.innerHTML=`<div class="split">
+  <div class="paper fig big">${draw(f.m,'axo',{label:show?f.name:'Dachform'})}</div>
+  <div class="info">
+   <p class="mut">Lernkarte ${ci+1} von ${FK.length}</p>
+   ${show?`<h2>${f.name}</h2>${f.alt?`<p class="mut">auch: ${f.alt}</p>`:''}
+   <ul class="merk">${f.merk.map(x=>`<li>${x}</li>`).join('')}</ul>
+   <div class="box teal"><h3>So sieht es im Plan aus</h3>
+    <div class="minis"><figure><div class="paper fig sm">${draw(f.m,'top',{label:'Dachaufsicht '+f.name})}</div><figcaption>Dachaufsicht</figcaption></figure><figure><div class="paper fig sm">${draw(f.m,'side',{label:'Seitenansicht '+f.name})}</div><figcaption>Seitenansicht</figcaption></figure></div>
+    <p>${f.plan}</p></div>
+   <div class="box org"><h3>Merke</h3><p>${f.use}</p></div>`
+   :`<h2>Welche Dachform ist das?</h2><p>Sag dir den Namen und zwei Merkmale vor. Decke dann auf und vergleiche.</p><button class="btn" id="rev">Aufdecken</button>`}
+  </div></div>
+  <div class="cnav"><button class="btn ghost" id="pv">← Zurück</button><label class="chk"><input type="checkbox" id="hd"${hide?' checked':''}> Selbsttest: Namen verdecken</label><button class="btn" id="nx">Weiter →</button></div>`;
+ on('#pv',()=>{ci=(ci+FK.length-1)%FK.length;rev=false;pCards()});
+ on('#nx',()=>{ci=(ci+1)%FK.length;rev=false;pCards()});
+ on('#rev',()=>{rev=true;pCards()});
+ $('#hd').addEventListener('change',e=>{hide=e.target.checked;rev=false;pCards()});
+}
+let pm='explore',ps=null,pq=null,pa=null;
+function nextPq(){let k;do{k=pick(PK)}while(k===pq);pq=k;pa=null}
+function pParts(){
+ const m=M('dach');
+ if(pm==='train'&&!pq)nextPq();
+ const hl=pm==='explore'?ps:pq;
+ let side;
+ if(pm==='explore'){
+  side=`<p>Tippe im Modell auf eine Kante oder auf den Giebel, oder wähle hier ein Dachteil.</p>
+   <div class="chips">${PK.map(k=>`<button class="chip" data-k="${k}" aria-pressed="${ps===k}">${k}</button>`).join('')}</div>
+   ${ps?`<div class="box blue"><h3>${ps}</h3><p>${PARTS[ps].def}</p></div>${PARTS[ps].tip?`<div class="box org"><h3>Merke</h3><p>${PARTS[ps].tip}</p></div>`:''}`
+   :`<div class="box blue"><h3>Das Musterhaus</h3><p>Ein Walmdach mit einem Anbau, der ein Satteldach hat. So kommen alle sechs Dachteile an einem Gebäude vor.</p></div>`}`;
+ } else {
+  side=`<p class="mut">Richtig beantwortet: ${m.parts} · Ziel: 6</p><h2>Wie heißt das markierte Dachteil?</h2>
+   <div class="opts">${PK.map(k=>`<button class="opt${pa?(k===pq?' ok':(k===pa?' no':'')):''}" data-o="${k}"${pa?' disabled':''}>${k}</button>`).join('')}</div>
+   ${pa?`<div class="box ${pa===pq?'teal':'org'}"><h3>${pa===pq?'Richtig!':'Nicht ganz. Richtig ist: '+pq}</h3><p>${PARTS[pq].def}</p></div><button class="btn" id="nq">Nächstes Dachteil →</button>`:''}`;
+ }
+ pane.innerHTML=`<div class="seg" role="group" aria-label="Modus"><button class="segb" data-m="explore" aria-pressed="${pm==='explore'}">Erkunden</button><button class="segb" data-m="train" aria-pressed="${pm==='train'}">Üben</button></div>
+  <div class="split"><div class="paper fig big">${draw(HOUSE,'axo',{parts:PARTS,hl,hit:pm==='explore',label:'Musterhaus'})}</div><div class="info">${side}</div></div>`;
+ on('.segb',b=>{pm=b.dataset.m;pParts()});
+ on('.chip',b=>{ps=b.dataset.k===ps?null:b.dataset.k;pParts()});
+ on('[data-p]',el=>{ps=el.dataset.p===ps?null:el.dataset.p;pParts()});
+ on('[data-o]',b=>{pa=b.dataset.o;if(pa===pq){m.parts++;save();renderTabs()}pParts()});
+ on('#nq',()=>{nextPq();pParts()});
+}
+let pk=null,pAns=null;
+function pPlan(){
+ if(!pk)pk=pick(FK);
+ const m=M('dach'),f=FORMS[pk];
+ pane.innerHTML=`<div class="split">
+  <div><div class="minis"><figure><div class="paper fig mid">${draw(f.m,'top',{label:'Dachaufsicht'})}</div><figcaption>Dachaufsicht · Pfeile zeigen das Gefälle</figcaption></figure><figure><div class="paper fig mid">${draw(f.m,'side',{label:'Seitenansicht'})}</div><figcaption>Seitenansicht</figcaption></figure></div>
+  ${pAns?`<figure><div class="paper fig mid">${draw(f.m,'axo',{label:f.name})}</div><figcaption>Modell: ${f.name}</figcaption></figure>`:''}</div>
+  <div class="info"><p class="mut">Richtig erkannt: ${m.plan} · Ziel: 6</p><h2>Welche Dachform ist hier gezeichnet?</h2>
+   <div class="opts">${FK.map(k=>`<button class="opt${pAns?(k===pk?' ok':(k===pAns?' no':'')):''}" data-o="${k}"${pAns?' disabled':''}>${FORMS[k].name}</button>`).join('')}</div>
+   ${pAns?`<div class="box ${pAns===pk?'teal':'org'}"><h3>${pAns===pk?'Richtig!':'Nicht ganz. Das ist ein '+f.name+'.'}</h3><p>${f.plan}</p></div><button class="btn" id="nq">Nächste Zeichnung →</button>`
+   :`<div class="box blue"><h3>So gehst du vor</h3><p>Suche zuerst die Firstlinie. Zähle dann die Gefällepfeile und prüfe, ob schräge Linien (Grate) zu den Ecken laufen. Die Seitenansicht zeigt dir das Profil.</p></div>`}
+  </div></div>`;
+ on('[data-o]',b=>{pAns=b.dataset.o;if(pAns===pk){m.plan++;save();renderTabs()}pPlan()});
+ on('#nq',()=>{let k;do{k=pick(FK)}while(k===pk);pk=k;pAns=null;pPlan()});
+}
+const TQ=[
+ {c:'form',q:'Welche Dachform hat keinen First, weil alle Dachflächen in einer Spitze zusammenlaufen?',o:['Zeltdach','Walmdach','Pultdach','Krüppelwalmdach'],e:'Beim Zeltdach treffen sich alle Dachflächen in einem Punkt. Dazwischen liegen nur Grate.'},
+ {c:'form',q:'Bei welcher Dachform ist nur die obere Spitze des Giebels abgewalmt?',o:['Krüppelwalmdach','Walmdach','Mansarddach','Satteldach'],e:'Beim Krüppelwalmdach (Halbwalmdach) bleibt der untere Teil des Giebels stehen. Nur die Spitze bekommt einen kleinen Walm.'},
+ {c:'form',q:'Welche Dachform hat nur eine einzige geneigte Dachfläche?',o:['Pultdach','Satteldach','Zeltdach','Mansarddach'],e:'Das Pultdach hat eine Dachfläche. Die hohe Seite schließt mit einer höheren Wand ab.'},
+ {c:'part',q:'Wie heißt die untere, waagerechte Dachkante, an der die Dachrinne sitzt?',o:['Traufe','Ortgang','First','Kehle'],e:PARTS.Traufe.def},
+ {c:'part',q:'Wie heißt der seitliche, geneigte Dachrand über dem Giebel?',o:['Ortgang','Traufe','Grat','First'],e:PARTS.Ortgang.def},
+ {c:'part',q:'Ein Anbau stößt mit seinem Dach an das Hauptdach. Wie heißt die Linie, an der die Dachflächen nach innen zusammentreffen?',o:['Kehle','Grat','First','Ortgang'],e:PARTS.Kehle.def},
+ {c:'plan',q:'Die Dachaufsicht zeigt einen kurzen First und vier schräge Linien zu den Gebäudeecken. Welche Dachform ist das?',o:['Walmdach','Satteldach','Zeltdach','Pultdach'],e:'Die schrägen Linien sind Grate. Ein kurzer First mit vier Graten ist typisch für das Walmdach.'},
+ {c:'plan',q:'Die Dachaufsicht zeigt ein Rechteck ohne Firstlinie und nur einen Gefällepfeil. Welche Dachform ist das?',o:['Pultdach','Satteldach','Mansarddach','Zeltdach'],e:'Nur eine Dachfläche heißt nur eine Gefällerichtung. Das ist ein Pultdach.'},
+ {c:'reason',q:'Warum bietet ein Mansarddach mehr nutzbaren Raum im Dachgeschoss als ein Satteldach?',o:['Der steile untere Teil ergibt fast senkrechte Wände und mehr Stehhöhe.','Das Mansarddach hat keinen First.','Seine Dachflächen sind insgesamt flacher geneigt.','Es hat Grate statt Ortgängen.'],e:'Durch den Knick steigt der untere Teil sehr steil an. So bleibt im Dachgeschoss fast die ganze Grundfläche nutzbar.'},
+ {c:'reason',q:'Worauf muss man bei einer Kehle besonders achten?',o:['Hier läuft das Regenwasser zusammen, deshalb muss sie sorgfältig abgedichtet werden.','Hier läuft das Regenwasser nach zwei Seiten auseinander.','Sie bildet den oberen Abschluss der Giebelwand.','Sie ist die höchste Stelle des Daches.'],e:'Zwei Dachflächen leiten ihr Wasser in die Kehle. Deshalb ist sie eine typische Schwachstelle für Undichtigkeiten.'},
+ {c:'reason',q:'Was ist ein Nachteil des Walmdachs gegenüber dem Satteldach?',o:['Weniger nutzbarer Dachraum und eine aufwendigere Konstruktion.','Es ist windanfälliger, weil es zwei Giebelwände hat.','Es hat keine Traufe.','Es lässt sich in der Dachaufsicht nicht darstellen.'],e:'Die Walmflächen nehmen an den Stirnseiten Raum weg, und die Grate machen die Konstruktion aufwendiger.'},
+ {c:'reason',q:'Für eine Garage soll ein einfaches Dach geplant werden, das nur zu einer Seite entwässert. Welche Dachform passt?',o:['Pultdach','Zeltdach','Mansarddach','Krüppelwalmdach'],e:'Das Pultdach hat nur eine Dachfläche und damit nur eine Gefällerichtung. Es ist einfach zu bauen und typisch für Anbauten und Garagen.'}
+];
+function dMake(){
+ const qs=[],names=FK.map(k=>FORMS[k].name),fs=shuf(FK);
+ fs.slice(0,2).forEach(k=>qs.push({c:'form',q:'Welche Dachform zeigt das Modell?',fig:draw(FORMS[k].m,'axo',{label:'Dachform'}),...mc(FORMS[k].name,names),e:FORMS[k].merk[0]}));
+ fs.slice(2,4).forEach(k=>qs.push({c:'plan',q:'Welche Dachform zeigt diese Dachaufsicht?',fig:draw(FORMS[k].m,'top',{label:'Dachaufsicht'}),...mc(FORMS[k].name,names),e:FORMS[k].plan}));
+ shuf(PK).slice(0,2).forEach(k=>qs.push({c:'part',q:'Wie heißt das markierte Dachteil?',fig:draw(HOUSE,'axo',{parts:PARTS,hl:k,label:'Musterhaus'}),...mc(k,PK),e:PARTS[k].def}));
+ [...shuf(TQ.filter(t=>t.c==='reason')).slice(0,2),...shuf(TQ.filter(t=>t.c!=='reason')).slice(0,2)].forEach(t=>qs.push({c:t.c,q:t.q,fig:'',...mc(t.o[0],t.o),e:t.e}));
+ return shuf(qs);
+}
+
+
+let raf=0;
+/* ================= Gauben ================= */
+const X0=3.5,X1=6.5,XM=5,ZF=E+S*1;
+const gw=(x0,x1,z0,z1,y=1)=>W('g',[[x0,y,z0],[x1,y,z0],[x1,y,z1],[x0,y,z1]]);
+const BASE=FORMS.sattel.m.s[0];
+const GE=4.9,GZ=GE+1.5*S,GYR=(GZ-E)/S,GYE=(GE-E)/S;
+const YS=(5.3-.3-E)/.55,ZS=E+S*YS,YF=(5.3-E)/S,ZP=5.6,YP=(ZP-E)/S;
+const ARC=[...Array(9)].map((_,i)=>{const t=Math.PI*i/8;return [XM+1.5*Math.cos(t),5+1.2*Math.sin(t)]});
+const yb=z=>(z-E)/S;
+const GM={
+ schlepp:[q([X0,1,ZF],[X1,1,ZF],[X1,1,5.3],[X0,1,5.3]),q([X0,1,ZF],[X0,1,5.3],[X0,YS,ZS]),q([X1,1,ZF],[X1,1,5.3],[X1,YS,ZS]),r([X0,1,5.3],[X1,1,5.3],[X1,YS,ZS],[X0,YS,ZS]),gw(4.1,5.9,4.05,4.95)],
+ sattel:[q([X0,1,ZF],[X1,1,ZF],[X1,1,GE],[XM,1,GZ],[X0,1,GE]),q([X0,1,ZF],[X0,1,GE],[X0,GYE,GE]),q([X1,1,ZF],[X1,1,GE],[X1,GYE,GE]),r([X0,1,GE],[XM,1,GZ],[XM,GYR,GZ],[X0,GYE,GE]),r([X1,1,GE],[X1,GYE,GE],[XM,GYR,GZ],[XM,1,GZ]),gw(4.3,5.7,4.05,4.75)],
+ walm:[q([X0,1,ZF],[X1,1,ZF],[X1,1,GE],[X0,1,GE]),q([X0,1,ZF],[X0,1,GE],[X0,GYE,GE]),q([X1,1,ZF],[X1,1,GE],[X1,GYE,GE]),r([X0,1,GE],[XM,2.5,GZ],[XM,GYR,GZ],[X0,GYE,GE]),r([X1,1,GE],[X1,GYE,GE],[XM,GYR,GZ],[XM,2.5,GZ]),r([X0,1,GE],[X1,1,GE],[XM,2.5,GZ]),gw(4.3,5.7,4.05,4.75)],
+ flach:[q([X0,1,ZF],[X1,1,ZF],[X1,1,5.3],[X0,1,5.3]),q([X0,1,ZF],[X0,1,5.3],[X0,YF,5.3]),q([X1,1,ZF],[X1,1,5.3],[X1,YF,5.3]),r([X0,1,5.3],[X1,1,5.3],[X1,YF,5.3],[X0,YF,5.3]),gw(4,6,4.05,5)],
+ spitz:[q([X0,1,ZF],[X1,1,ZF],[XM,1,ZP]),r([X0,1,ZF],[XM,1,ZP],[XM,YP,ZP]),r([X1,1,ZF],[XM,YP,ZP],[XM,1,ZP]),gw(4.6,5.4,4,4.75)],
+ tonne:[q([X0,1,ZF],[X1,1,ZF],...ARC.map(([x,z])=>[x,1,z])),q([X1,1,ZF],[X1,1,5],[X1,yb(5),5]),q([X0,1,ZF],[X0,1,5],[X0,yb(5),5]),...ARC.slice(1).map(([x2,z2],i)=>{const [x1,z1]=ARC[i];return r([x1,1,z1],[x2,1,z2],[x2,yb(z2),z2],[x1,yb(z1),z1])}),gw(4.3,5.7,4.05,4.85)],
+ zwerch:[q([X0,0,E],[X1,0,E],[X1,0,GE],[XM,0,GZ],[X0,0,GE]),q([X0,0,E],[X0,0,GE],[X0,GYE,GE]),q([X1,0,E],[X1,0,GE],[X1,GYE,GE]),r([X0,0,GE],[XM,0,GZ],[XM,GYR,GZ],[X0,GYE,GE]),r([X1,0,GE],[X1,GYE,GE],[XM,GYR,GZ],[XM,0,GZ]),gw(4.3,5.7,3.5,4.5,0)]
+};
+const GT={
+ schlepp:{name:'Schleppgaube',merk:['Hat nur eine Dachfläche.','Ihr Dach ist flacher geneigt als das Hauptdach und „schleppt“ sich bis zum Hauptdach hinauf.','Seitlich wird sie von dreieckigen Gaubenwangen begrenzt.'],use:'Bringt viel zusätzliche Stehhöhe und Fläche. Achtung: Die flachere Neigung muss zur Dachdeckung passen (Regeldachneigung).'},
+ sattel:{name:'Satteldachgaube',alt:'Giebelgaube',merk:['Hat ein eigenes kleines Satteldach mit First.','Die Front endet oben in einem Giebel.','Wo ihr Dach auf das Hauptdach trifft, entstehen zwei Kehlen.'],use:'Klassische Gaubenform, passt gut zu Satteldächern. Die Kehlen müssen sorgfältig eingedeckt werden.'},
+ walm:{name:'Walmgaube',merk:['Wie eine Satteldachgaube, aber vorne mit einer Walmfläche statt eines Giebels.','Die Front ist rechteckig.','Am Walm entstehen kurze Grate, am Anschluss Kehlen.'],use:'Wirkt ruhig und passt gut zu Walmdächern. Etwas aufwendiger als die Satteldachgaube.'},
+ flach:{name:'Flachdachgaube',merk:['Hat ein flaches oder nur leicht geneigtes Dach.','Die Front ist rechteckig, seitlich liegen Gaubenwangen.','Das Dach wird abgedichtet statt eingedeckt.'],use:'Bringt viel Kopfhöhe und wirkt modern. Abdichtung und Wasserablauf müssen gut geplant werden.'},
+ spitz:{name:'Spitzgaube',alt:'Dreiecksgaube',merk:['Hat keine seitlichen Gaubenwangen.','Ihre beiden Dachflächen beginnen direkt auf der Hauptdachfläche.','Die Front ist ein Dreieck.'],use:'Bringt vor allem Licht, aber nur wenig zusätzliche Stehhöhe.'},
+ tonne:{name:'Tonnengaube',merk:['Hat ein gewölbtes, bogenförmiges Dach.','Die Front endet oben in einem Bogen.','Seitlich liegen Gaubenwangen.'],use:'Gestalterisch auffällig. Konstruktion und Eindeckung des gebogenen Daches sind aufwendig.'},
+ zwerch:{name:'Zwerchhaus',merk:['Seine Front steht in einer Flucht mit der Außenwand darunter.','Es unterbricht die Traufe des Hauptdaches.','Sein eigenes Dach steht quer zum Hauptdach.'],use:'Streng genommen keine Gaube: Es wächst nicht aus der Dachfläche, sondern aus der Außenwand. Es bringt am meisten Raum im Dachgeschoss.'}
+};
+for(const k in GT)GT[k].m={s:[BASE,solid(GM[k])],fp:fp(10,8)};
+const GK=Object.keys(GT);
+
+let gm='learn',gi=0,ghide=false,grev=false,gq=null,ga=null;
+function nextGq(){let k;do{k=pick(GK)}while(k===gq);gq=k;ga=null}
+function pGauben(){
+ const m=M('dach');
+ const seg=`<div class="seg" role="group" aria-label="Modus"><button class="segb" data-m="learn" aria-pressed="${gm==='learn'}">Lernen</button><button class="segb" data-m="train" aria-pressed="${gm==='train'}">Üben</button></div>`;
+ if(gm==='learn'){
+  const k=GK[gi],g=GT[k],show=!ghide||grev;
+  if(show&&!m.gseen.includes(k)){m.gseen.push(k);save();renderTabs()}
+  pane.innerHTML=`${seg}<div class="split">
+   <div><div class="paper fig big">${draw(g.m,'axo',{label:show?g.name:'Gaube'})}</div>
+    <div class="box blue"><h3>Was ist eine Gaube?</h3><p>Ein Dachaufbau mit senkrechtem Fenster, der aus der geneigten Dachfläche herausragt. Gauben belichten den Dachraum und schaffen zusätzliche Stehhöhe. Ein Dachflächenfenster liegt dagegen in der Dachfläche.</p><p><b>Gaubenfront</b> = Vorderwand mit Fenster · <b>Gaubenwange</b> = seitliche Wand · <b>Gaubendach</b> = Dach der Gaube</p></div></div>
+   <div class="info"><p class="mut">Gaube ${gi+1} von ${GK.length}</p>
+    ${show?`<h2>${g.name}</h2>${g.alt?`<p class="mut">auch: ${g.alt}</p>`:''}<ul class="merk">${g.merk.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <div class="box org"><h3>Merke</h3><p>${g.use}</p></div>`
+    :`<h2>Welche Gaube ist das?</h2><p>Achte auf das Gaubendach, die Form der Front und ob es seitliche Wangen gibt. Decke dann auf.</p><button class="btn" id="rev">Aufdecken</button>`}
+   </div></div>
+   <div class="cnav"><button class="btn ghost" id="pv">← Zurück</button><label class="chk"><input type="checkbox" id="hd"${ghide?' checked':''}> Selbsttest: Namen verdecken</label><button class="btn" id="nx">Weiter →</button></div>`;
+  on('#pv',()=>{gi=(gi+GK.length-1)%GK.length;grev=false;pGauben()});
+  on('#nx',()=>{gi=(gi+1)%GK.length;grev=false;pGauben()});
+  on('#rev',()=>{grev=true;pGauben()});
+  $('#hd').addEventListener('change',e=>{ghide=e.target.checked;grev=false;pGauben()});
+ } else {
+  if(!gq)nextGq();
+  const g=GT[gq];
+  pane.innerHTML=`${seg}<div class="split"><div class="paper fig big">${draw(g.m,'axo',{label:'Gaube'})}</div>
+   <div class="info"><p class="mut">Richtig erkannt: ${m.gok} · Ziel: 5</p><h2>Welche Gaube siehst du?</h2>
+    <div class="opts">${GK.map(k=>`<button class="opt${ga?(k===gq?' ok':(k===ga?' no':'')):''}" data-o="${k}"${ga?' disabled':''}>${GT[k].name}</button>`).join('')}</div>
+    ${ga?`<div class="box ${ga===gq?'teal':'org'}"><h3>${ga===gq?'Richtig!':'Nicht ganz. Das ist eine '+g.name+'.'}</h3><p>${g.merk.join(' ')}</p></div><button class="btn" id="nq">Nächste Gaube →</button>`:''}
+   </div></div>`;
+  on('[data-o]',b=>{ga=b.dataset.o;if(ga===gq){m.gok++;save();renderTabs()}pGauben()});
+  on('#nq',()=>{nextGq();pGauben()});
+ }
+ on('.segb',b=>{gm=b.dataset.m;pGauben()});
+}
+
+const GQ=[
+ {c:'gaube',q:'Welche Gaube hat keine seitlichen Wangen, weil ihre Dachflächen direkt auf der Hauptdachfläche beginnen?',o:['Spitzgaube','Schleppgaube','Flachdachgaube','Tonnengaube'],e:'Bei der Spitzgaube (Dreiecksgaube) setzen beide Dachflächen direkt auf dem Hauptdach auf. Deshalb gibt es keine Wangen.'},
+ {c:'gaube',q:'Woran unterscheidet sich ein Zwerchhaus von einer Gaube?',o:['Seine Front steht in der Flucht der Außenwand und unterbricht die Traufe.','Es hat kein Fenster.','Es liegt immer auf der Rückseite des Hauses.','Es hat nur eine Dachfläche.'],e:'Eine Gaube sitzt auf der Dachfläche. Das Zwerchhaus wächst aus der Außenwand nach oben und unterbricht dabei die Traufe.'},
+ {c:'gaube',q:'Welche Gaube hat nur eine Dachfläche, die flacher geneigt ist als das Hauptdach?',o:['Schleppgaube','Satteldachgaube','Walmgaube','Spitzgaube'],e:'Das Dach der Schleppgaube „schleppt“ sich mit flacherer Neigung bis zum Hauptdach hinauf.'},
+ {c:'gaube',q:'Wie heißt die Linie, an der das Dach einer Satteldachgaube an die Hauptdachfläche anschließt?',o:['Kehle','Grat','First','Ortgang'],e:'Die Dachflächen treffen dort nach innen zusammen, in einer einspringenden Ecke. Das ist eine Kehle.'}
+];
+function hMake(){
+ const qs=[],names=FK.map(k=>FORMS[k].name),fs=shuf(FK),gn=GK.map(k=>GT[k].name);
+ fs.slice(0,2).forEach(k=>qs.push({c:'form',q:'Welche Dachform zeigt das Modell?',fig:draw(FORMS[k].m,'axo',{label:'Dachform'}),...mc(FORMS[k].name,names),e:FORMS[k].merk[0]}));
+ fs.slice(2,4).forEach(k=>qs.push({c:'plan',q:'Welche Dachform zeigt diese Dachaufsicht?',fig:draw(FORMS[k].m,'top',{label:'Dachaufsicht'}),...mc(FORMS[k].name,names),e:FORMS[k].plan}));
+ shuf(PK).slice(0,2).forEach(k=>qs.push({c:'part',q:'Wie heißt das markierte Dachteil?',fig:draw(HOUSE,'axo',{parts:PARTS,hl:k,label:'Musterhaus'}),...mc(k,PK),e:PARTS[k].def}));
+ shuf(GK).slice(0,2).forEach(k=>qs.push({c:'gaube',q:'Welche Gaube zeigt das Modell?',fig:draw(GT[k].m,'axo',{label:'Gaube'}),...mc(GT[k].name,gn),e:GT[k].merk.join(' ')}));
+ [...shuf(GQ).slice(0,1),...shuf(TQ.filter(t=>t.c==='reason')).slice(0,2),...shuf(TQ.filter(t=>t.c!=='reason')).slice(0,1)].forEach(t=>qs.push({c:t.c,q:t.q,fig:'',...mc(t.o[0],t.o),e:t.e}));
+ return shuf(qs);
+}
+
+/* ---------- Modul ---------- */
+const MOD={id:'h2',key:'dach',seq:'H-2',title:'Dachformen, Dachteile und Gauben',tab:'cards',
+ tabs:[['cards','Dachformen',pCards],['parts','Dachteile',pParts],['gauben','Gauben',pGauben],['plan','Plan lesen',pPlan],['check','Check',pCheck],['refl','Reflexion',pRefl]],
+ done(){const m=M('dach');return {cards:m.seen.length>=FK.length,parts:m.parts>=6,gauben:m.gseen.length>=GK.length&&m.gok>=5,plan:m.plan>=6,check:!!m.check,refl:this.self.every(s=>m.self[s.c]!=null)}},
+ check:{make:hMake,intro:'12 gemischte Fragen zu Dachformen, Dachteilen, Gauben, Plänen und Begründungen.',tip:'Mach den Check erst, wenn du alle Bereiche geübt hast. Danach vergleichst du in der Reflexion deine Einschätzung mit deinem Ergebnis.'},
+ catn:{form:'Dachformen',part:'Dachteile',gaube:'Gauben',plan:'Plan lesen',reason:'Begründen'},
+ tips:{form:'Die Dachformen im Selbsttest durchgehen (Namen verdecken).',part:'Im Bereich „Dachteile“ den Modus „Üben“ wiederholen.',gaube:'Im Bereich „Gauben“ die Karten im Selbsttest und den Modus „Üben“ wiederholen.',plan:'Im Bereich „Plan lesen“ weitere Zeichnungen bestimmen.',reason:'Auf den Karten die orangefarbenen Merke-Kästen lesen.'},
+ self:[{c:'form',t:'Ich kann die sechs Dachformen benennen und an einem Modell oder Foto erkennen.'},{c:'part',t:'Ich kann First, Traufe, Ortgang, Grat, Kehle und Giebel zeigen und erklären.'},{c:'gaube',t:'Ich kann Gaubenformen erkennen, benennen und vom Zwerchhaus unterscheiden.'},{c:'plan',t:'Ich kann eine Dachform an Dachaufsicht und Seitenansicht erkennen.'},{c:'reason',t:'Ich kann Vor- und Nachteile einer Dachform begründen, z. B. für die Nutzung des Dachraums.'}]};
+
+cur=MOD;
+let armed=false;
+$('#reset').addEventListener('click',e=>{
+ if(!armed){armed=true;e.target.textContent='Wirklich alles löschen? Nochmal tippen';setTimeout(()=>{armed=false;e.target.textContent='Fortschritt löschen'},5000);return}
+ ST={};save();armed=false;e.target.textContent='Gelöscht';ck=null;renderMod();
+});
+renderMod();
+}
+</script>
+</body>
+</html>
